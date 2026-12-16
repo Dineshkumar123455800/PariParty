@@ -1,0 +1,8 @@
+{
+  "name": "Remix Pari Party",
+  "description": "Social voice rooms, live chat \u0026 emoji, virtual gifts \u0026 coins, VIP/SVIP tiers, profiles, and owner controls.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

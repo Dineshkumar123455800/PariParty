@@ -1,0 +1,312 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user profile, coin wallet balance, VIP/SVIP tier, and activity counters.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the user."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Public display name shown in voice rooms and chat."
+        },
+        "bio": {
+          "type": "string",
+          "description": "Short personal bio."
+        },
+        "avatarEmoji": {
+          "type": "string",
+          "description": "Selected avatar emblem emoji."
+        },
+        "coins": {
+          "type": "integer",
+          "description": "Current virtual coin balance."
+        },
+        "vipTier": {
+          "type": "string",
+          "enum": ["NONE", "VIP", "SVIP"],
+          "description": "Current membership tier."
+        },
+        "giftsSentCount": {
+          "type": "integer",
+          "description": "Total number of virtual gifts sent."
+        },
+        "totalCoinsSpent": {
+          "type": "integer",
+          "description": "Cumulative coins spent on gifts and VIP upgrades."
+        },
+        "ownerBadge": {
+          "type": "boolean",
+          "description": "Whether the user holds a verified platform owner badge."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of profile creation (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last profile update (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "bio",
+        "avatarEmoji",
+        "coins",
+        "vipTier",
+        "giftsSentCount",
+        "totalCoinsSpent",
+        "ownerBadge",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "WalletTransaction": {
+      "title": "WalletTransaction",
+      "description": "Immutable ledger entry for coin top-ups, gifts sent, and VIP/SVIP upgrades.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner UID."
+        },
+        "kind": {
+          "type": "string",
+          "enum": ["TOPUP", "GIFT", "VIP_UPGRADE", "BONUS"],
+          "description": "Transaction category."
+        },
+        "title": {
+          "type": "string",
+          "description": "Human-readable transaction summary."
+        },
+        "deltaCoins": {
+          "type": "integer",
+          "description": "Signed coin change."
+        },
+        "targetLabel": {
+          "type": "string",
+          "description": "Recipient or room label."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": ["userId", "kind", "title", "deltaCoins", "targetLabel", "createdAt"]
+    },
+    "VoiceRoom": {
+      "title": "VoiceRoom",
+      "description": "Interactive social voice room with stage seats, owner controls, and live gift counter.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "UID of the room host/owner."
+        },
+        "ownerName": {
+          "type": "string",
+          "description": "Display name of the room host."
+        },
+        "title": {
+          "type": "string",
+          "description": "Voice room title."
+        },
+        "category": {
+          "type": "string",
+          "enum": ["Music", "Chill", "Gaming", "VIP Lounge", "Karaoke"],
+          "description": "Room theme category."
+        },
+        "visibility": {
+          "type": "string",
+          "enum": ["PUBLIC", "PRIVATE"],
+          "description": "Room discoverability."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["LIVE", "LOCKED", "ENDED"],
+          "description": "Current room lifecycle state."
+        },
+        "seatLimit": {
+          "type": "integer",
+          "description": "Maximum stage mic seats (2-12)."
+        },
+        "activeSpeakers": {
+          "type": "array",
+          "description": "Display labels of active stage speakers."
+        },
+        "activeSpeakerUids": {
+          "type": "array",
+          "description": "UIDs of active stage speakers."
+        },
+        "totalGiftsCoins": {
+          "type": "integer",
+          "description": "Total coin value of gifts received in this room."
+        },
+        "announcement": {
+          "type": "string",
+          "description": "Pinned room banner notice."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "ownerId",
+        "ownerName",
+        "title",
+        "category",
+        "visibility",
+        "status",
+        "seatLimit",
+        "activeSpeakers",
+        "activeSpeakerUids",
+        "totalGiftsCoins",
+        "announcement",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "RoomMessage": {
+      "title": "RoomMessage",
+      "description": "Live chat, emoji reaction, or gift broadcast message inside a voice room.",
+      "type": "object",
+      "properties": {
+        "roomId": {
+          "type": "string",
+          "description": "Parent voice room ID."
+        },
+        "roomOwnerId": {
+          "type": "string",
+          "description": "Denormalized parent room owner UID."
+        },
+        "roomVisibility": {
+          "type": "string",
+          "enum": ["PUBLIC", "PRIVATE"],
+          "description": "Denormalized parent room visibility."
+        },
+        "senderId": {
+          "type": "string",
+          "description": "Sender UID."
+        },
+        "senderName": {
+          "type": "string",
+          "description": "Sender display name."
+        },
+        "senderVipTier": {
+          "type": "string",
+          "enum": ["NONE", "VIP", "SVIP"],
+          "description": "Sender VIP tier at message time."
+        },
+        "messageType": {
+          "type": "string",
+          "enum": ["CHAT", "EMOJI", "GIFT"],
+          "description": "Message kind."
+        },
+        "text": {
+          "type": "string",
+          "description": "Message text or emoji burst."
+        },
+        "giftEmoji": {
+          "type": "string",
+          "description": "Optional gift icon emoji."
+        },
+        "giftCoins": {
+          "type": "integer",
+          "description": "Coin value if gift message."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "roomId",
+        "roomOwnerId",
+        "roomVisibility",
+        "senderId",
+        "senderName",
+        "senderVipTier",
+        "messageType",
+        "text",
+        "giftEmoji",
+        "giftCoins",
+        "createdAt"
+      ]
+    },
+    "PartyAnnouncement": {
+      "title": "PartyAnnouncement",
+      "description": "Platform-wide party broadcast published from the Owner Panel.",
+      "type": "object",
+      "properties": {
+        "authorId": {
+          "type": "string",
+          "description": "Admin UID."
+        },
+        "authorName": {
+          "type": "string",
+          "description": "Admin display name."
+        },
+        "title": {
+          "type": "string",
+          "description": "Broadcast headline."
+        },
+        "body": {
+          "type": "string",
+          "description": "Broadcast message."
+        },
+        "active": {
+          "type": "boolean",
+          "description": "Whether the broadcast is active."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": ["authorId", "authorName", "title", "body", "active", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User profile, coin balance, and VIP status scoped by owner UID."
+    },
+    "/users/{userId}/transactions/{txId}": {
+      "schema": { "$ref": "#/entities/WalletTransaction" },
+      "description": "User coin and gift transaction history."
+    },
+    "/voice_rooms/{roomId}": {
+      "schema": { "$ref": "#/entities/VoiceRoom" },
+      "description": "Social voice rooms with owner controls and stage seats."
+    },
+    "/voice_rooms/{roomId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/RoomMessage" },
+      "description": "Live chat, emoji reactions, and gift feeds inside voice rooms."
+    },
+    "/announcements/{announcementId}": {
+      "schema": { "$ref": "#/entities/PartyAnnouncement" },
+      "description": "Owner-published global announcements."
+    }
+  }
+}

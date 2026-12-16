@@ -1,0 +1,19 @@
+<resources>
+    <string name="app_name">Pari Party</string>
+    <string name="tagline">VOICE • FRIENDSHIP • ENTERTAINMENT</string>
+    <string name="welcome_banner_title">Welcome to Pari Party</string>
+    <string name="sign_in_with_google">Sign in with Google</string>
+    <string name="login_screen_title">Login to Pari Party</string>
+    <string name="login_with_gmail">Login with Gmail</string>
+    <string name="login_with_phone_otp">Login with Phone Number &amp; OTP</string>
+    <string name="send_otp">Send OTP</string>
+    <string name="verify_and_login">Verify OTP &amp; Login</string>
+    <string name="sign_out">Sign Out</string>
+    <string name="nav_home">Lounge</string>
+    <string name="nav_rooms">Rooms</string>
+    <string name="nav_gifts">Gifts</string>
+    <string name="nav_vip">VIP</string>
+    <string name="nav_chat">Chat</string>
+    <string name="nav_profile">Profile</string>
+    <string name="nav_owner">Owner</string>
+</resources>
